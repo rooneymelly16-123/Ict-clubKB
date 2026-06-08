@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapsabet Boys ICT Club</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary-green:#7b241c;--secondary-green:#1b2631;--accent-gold:#ffc107;--white:#ffffff;--light-green:#f5f0eb;--dark:#1a0505;--text:#333333;--shadow:0 10px 40px rgba(0,0,0,0.3)}
+body{font-family:Georgia,Times New Roman,serif;color:var(--text);background:var(--light-green);overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--primary-green) url('kapsabet-bg.jpg') center/cover no-repeat;position:relative;overflow:hidden;padding:20px;isolation:isolate}
+.hero>*{position:relative;z-index:2}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(26,5,5,0.85);pointer-events:none;z-index:1}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+.logo-container{margin-bottom:30px;position:relative}
+.ai-logo{position:relative;display:flex;align-items:center;justify-content:center}
+.logo-shield{width:220px;height:240px;background:linear-gradient(180deg,var(--accent-gold) 0%,#ffeb3b 100%);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(255,193,7,0.8),0 0 80px rgba(255,193,7,0.4),inset 0 5px 20px rgba(255,255,255,0.4);border:5px solid var(--white);position:relative;z-index:2;backdrop-filter:blur(2px)}
+.logo-shield::before{content:'';position:absolute;top:-10px;left:-10px;right:-10px;bottom:-10px;background:linear-gradient(135deg,rgba(255,255,255,0.3),transparent);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;z-index:-1;opacity:0.6}
+.logo-kb{font-size:4rem;font-weight:900;color:var(--primary-green);letter-spacing:5px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);line-height:1}
+.logo-icon{font-size:2.8rem;line-height:1}
+.logo-circuit{position:absolute;width:280px;height:280px;border:2px dashed rgba(255,193,7,0.3);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:rotate 20s linear infinite}
+.logo-circuit::before{content:'';position:absolute;width:20px;height:20px;background:var(--accent-gold);border-radius:50%;top:-10px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--accent-gold)}
+.logo-circuit::after{content:'';position:absolute;width:15px;height:15px;background:var(--accent-gold);border-radius:50%;bottom:-7px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--accent-gold)}
+@keyframes rotate{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-title{font-size:3.2rem;color:var(--white);text-shadow:2px 4px 15px rgba(0,0,0,0.6);margin-bottom:10px;letter-spacing:3px}
+.hero-subtitle{font-size:2.5rem;color:var(--accent-gold);font-weight:700;margin-bottom:15px;letter-spacing:5px;text-transform:uppercase}
+.hero-motto{font-size:1.3rem;color:rgba(255,255,255,0.85);letter-spacing:2px;margin-top:10px}
+.about-section{padding:80px 20px;background:var(--white)}
+.about-section h2{text-align:center;font-size:2.5rem;color:var(--primary-green);margin-bottom:50px;position:relative}
+.about-section h2::after{content:'';position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:80px;height:4px;background:var(--accent-gold);border-radius:2px}
+.about-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.about-card{background:var(--light-green);padding:40px 30px;border-radius:20px;text-align:center;transition:transform .3s,box-shadow .3s;border:2px solid transparent;opacity:0;transform:translateY(30px)}
+.about-card:hover{transform:translateY(-10px);box-shadow:var(--shadow);border-color:var(--accent-gold)}
+.about-card .icon{font-size:3.5rem;display:block;margin-bottom:20px}
+.about-card h3{font-size:1.5rem;color:var(--primary-green);margin-bottom:15px}
+.about-card p{font-size:1rem;line-height:1.8;color:#555}
+.bootcamp-section{padding:80px 20px;background:linear-gradient(135deg,var(--primary-green) 0%,var(--dark) 100%);display:flex;align-items:center;justify-content:center}
+.bootcamp-card{background:var(--white);max-width:800px;padding:50px;border-radius:25px;text-align:center;box-shadow:var(--shadow);border:4px solid var(--accent-gold);position:relative}
+.bootcamp-badge{display:inline-block;background:var(--accent-gold);color:var(--dark);padding:8px 25px;border-radius:25px;font-weight:700;font-size:.9rem;margin-bottom:20px;letter-spacing:2px}
+.bootcamp-card h2{font-size:2.2rem;color:var(--primary-green);margin-bottom:20px}
+.bootcamp-card p{font-size:1.1rem;line-height:1.8;margin-bottom:25px;color:#555}
+.bootcamp-topics{list-style:none;text-align:left;max-width:400px;margin:0 auto 30px}
+.bootcamp-topics li{font-size:1.05rem;padding:10px 0;padding-left:30px;position:relative;color:#444}
+.bootcamp-topics li::before{content:'✓';position:absolute;left:0;color:var(--primary-green);font-weight:bold;font-size:1.2rem}
+.bootcamp-btn{display:inline-block;background:linear-gradient(135deg,var(--primary-green),var(--secondary-green));color:var(--white);padding:15px 40px;border-radius:50px;text-decoration:none;font-size:1.1rem;font-weight:600;letter-spacing:1px;transition:transform .3s,box-shadow .3s;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+.bootcamp-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.leadership-section{padding:80px 20px;background:var(--white)}
+.leadership-section h2{text-align:center;font-size:2.5rem;color:var(--primary-green);margin-bottom:10px}
+.section-subtitle{text-align:center;color:#777;font-size:1.1rem;margin-bottom:50px}
+.leaders-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.leader-card{background:var(--light-green);padding:40px 25px;border-radius:20px;text-align:center;transition:transform .3s,box-shadow .3s;border:3px solid transparent;opacity:0;transform:translateY(30px)}
+.leader-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--primary-green)}
+.leader-card.chairman{border-color:var(--accent-gold);background:linear-gradient(135deg,#fffde7,#fff9c4);transform:scale(1.05)}
+.leader-card.chairman:hover{transform:scale(1.05) translateY(-8px)}
+.leader-photo{width:120px;height:120px;background:linear-gradient(135deg,var(--primary-green),var(--secondary-green));border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border:4px solid var(--accent-gold);box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+.leader-card.chairman .leader-photo{border-color:#ff8f00;width:140px;height:140px;font-size:4rem}
+.leader-photo.kb-logo-placeholder{background:linear-gradient(135deg,var(--accent-gold),#ffeb3b);color:var(--primary-green);font-weight:900;font-size:2.5rem;letter-spacing:3px;text-shadow:1px 1px 0 rgba(0,0,0,0.1);border-color:var(--white);box-shadow:0 0 20px rgba(255,193,7,0.5),inset 0 2px 10px rgba(255,255,255,0.4)}
+.leader-card h3{font-size:1.1rem;color:var(--primary-green);margin-bottom:8px}
+.leader-name{font-size:1.2rem;font-weight:700;color:#333;margin-bottom:5px}
+.leader-role{font-size:.9rem;color:#777;font-style:italic}
+.credits-section{padding:60px 20px;background:var(--dark);text-align:center}
+.credits-section h2{color:var(--accent-gold);font-size:2rem;margin-bottom:20px}
+.credits-content p{color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:20px}
+.credits-names{display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:20px}
+.credit-name{font-size:1.5rem;font-weight:700;color:var(--accent-gold);padding:10px 30px;background:rgba(255,193,7,0.1);border-radius:15px;border:2px solid var(--accent-gold)}
+.credit-divider{font-size:1.8rem;color:var(--white);font-style:italic}
+.credits-note{color:rgba(255,255,255,0.6);font-size:.95rem!important;margin-top:15px}
+footer{background:var(--dark);color:rgba(255,255,255,0.7);text-align:center;padding:30px 20px}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:10px}
+.footer-shield{width:50px;height:55px;background:var(--accent-gold);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:var(--primary-green);letter-spacing:2px;border:2px solid var(--primary-green)}
+footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
+@media(max-width:768px){.hero-title{font-size:2rem}.hero-subtitle{font-size:1.8rem}.hero-motto{font-size:1rem}.logo-shield{width:140px;height:160px}.logo-kb{font-size:2.5rem}.logo-icon{font-size:2rem}.about-content,.leaders-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}.bootcamp-card{padding:30px 20px}.credits-names{flex-direction:column;gap:10px}.credit-divider{display:none}}
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="logo-container">
+            <div class="ai-logo">
+                <div class="logo-shield">
+                    <div class="logo-kb">KB</div>
+                    <div class="logo-icon">💻</div>
+                </div>
+                <div class="logo-circuit"></div>
+            </div>
+        </div>
+        <h1 class="hero-title">Kapsabet Boys High School</h1>
+        <h2 class="hero-subtitle">ICT Club</h2>
+        <p class="hero-motto">Innovate • Create • Inspire</p>
+    </header>
+
+    <section class="about-section">
+        <h2>About Our Club</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <span class="icon">🎯</span>
+                <h3>Our Mission</h3>
+                <p>To cultivate a dynamic community of young technologists at Kapsabet Boys High School by providing hands-on training, mentorship, and opportunities that transform students into confident innovators and digital creators.</p>
+            </div>
+            <div class="about-card">
+                <span class="icon">👁️</span>
+                <h3>Our Vision</h3>
+                <p>To empower every member with future-ready digital skills — from coding and design to robotics and AI — so they can build solutions, lead projects, and shape the technological future of our school and beyond.</p>
+            </div>
+            <div class="about-card">
+                <span class="icon">⭐</span>
+                <h3>What We Do</h3>
+                <p>We run weekly workshops in web development, mobile app design, Python programming, digital graphics, robotics, and cybersecurity. Members collaborate on real projects, compete in tech challenges, and publish articles on innovation and ICT trends.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bootcamp-section">
+        <div class="bootcamp-card">
+            <span class="bootcamp-badge">APRIL 2026 Holiday</span>
+            <h2>April Holiday Bootcamp</h2>
+            <p>During the April school holiday, our ICT Club hosted an immersive bootcamp where members dove deep into modern web technologies, creative design, and practical programming. The event brought together beginners and advanced learners for structured lessons, teamwork, and hands-on project building and was hosted by Emobilies and digiskool.</p>
+            <ul class="bootcamp-topics">
+                <li>🌐 Responsive Web Development (HTML, CSS, JavaScript)</li>
+                <li>💻 Programming Logic & Python Fundamentals</li>
+                <li>🎨 UI/UX Design & Digital Graphics</li>
+                <li>🚀 Deploying Live Projects & Version Control</li>
+            </ul>
+            <a href="https://bootkb.vercel.app" target="_blank" class="bootcamp-btn">Visit Bootcamp Website →</a>
+        </div>
+    </section>
+
+    <section class="leadership-section">
+        <h2>Club Leadership</h2>
+        <p class="section-subtitle">Guided by dedicated members who drive our vision forward</p>
+        <div class="leaders-grid">
+            <div class="leader-card chairman">
+                   <div class="avatar">👨‍🏫</div>
+                <div class="leader-photo kb-logo-placeholder">KB</div>
+                <h3>Club Patron</h3>
+                <p class="leader-name">Osoro Magoro</p>
+                <p class="leader-role">Club Oversight & Mentorship</p>  
+            </div>
+            <div class="leader-card">
+                <div class="leader-photo kb-logo-placeholder">KB</div>
+                 <div class="avatar">👑</div>
+                <h3> Chairman</h3>
+               <p class="leader-name">Leon Mbuthia</p>  
+                <p class="leader-role">Leadership & Tech Strategy</p>   
+            </div>
+            <div class="leader-card">
+                <div class="leader-photo kb-logo-placeholder">KB</div>
+                <div class="avatar">💻</div>
+                <h3>Web Developer</h3>
+                <p class="leader-name">Rooney Kibet</p>
+                <p class="leader-role">Web developer and  Article writer</p>
+            </div>
+            <div class="leader-card">
+                <div class="leader-photo kb-logo-placeholder">KB</div>
+                <div class="avatar">⚙️</div>
+                <h3>Adrian Otieno</h3>  
+                <p class="leader-name"></p> 
+                <p class="leader-role">Frontend Dev & UI Design</p> 
+            </div>
+             <div class="leader-card">
+                <div class="leader-photo kb-logo-placeholder">KB</div>
+                <div class="avatar"</div>💻</div>
+                <h3>Web Developer</h3>
+                <p class="leader-name">Bravin Kosgei</p>
+                <p class="leader-role">Backend Dev & Architecture</p>   
+            </div>
+             <div class="leader-card">
+                 <div class="leader-photo kb-logo-placeholder">KB</div>
+                <div class="avatar">📊</div>
+                <h3>Derick Kipkurui</h3>
+                <p class="role">Web Developer</p>
+                <p class="specialty"></p>
+        </div>
+    </section>
+
+    <section class="credits-section">
+        <h2>Website Credits</h2>
+        <div class="credits-content">
+            <p>This website was designed, developed, and launched by passionate ICT Club members who believe in building, sharing, and inspiring through technology.</p>
+            <div class="credits-names">
+                <span class="credit-name">Rooney Kibet</span>
+                <span class="credit-divider">&amp;</span>
+                <span class="credit-name">Leonard Hosea</span>
+                <span class="credit-divider">&amp;</span>
+                <span class="credit-name">Adrian Otieno </span>
+            </div>
+            <p class="credits-note">Creators of the platform &mdash; <strong>bootkb.vercel.app</strong></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="footer-shield">KB</div>
+            <span>Kapsabet Boys ICT Club</span>
+        </div>
+        <p>&copy; 2026 Kapsabet Boys High School. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded',function(){
+            const aboutCards=document.querySelectorAll('.about-card');
+            const leaderCards=document.querySelectorAll('.leader-card');
+            const observer=new IntersectionObserver(function(entries){
+                entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)'}});
+            },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+            aboutCards.forEach((card,i)=>{card.style.transition=`all .6s ease ${i*.2}s`;observer.observe(card)});
+            leaderCards.forEach((card,i)=>{card.style.transition=`all .6s ease ${i*.15}s`;observer.observe(card)});
+            document.querySelector('.bootcamp-btn')?.addEventListener('click',()=>console.log('Navigating to Bootcamp website...'));
+            const logoShield=document.querySelector('.logo-shield');
+            if(logoShield){logoShield.addEventListener('mouseenter',function(){this.style.transform='scale(1.05)';this.style.transition='transform .3s ease'});logoShield.addEventListener('mouseleave',function(){this.style.transform='scale(1)'})}
+        });
+    </script>
+</body>
+</html>

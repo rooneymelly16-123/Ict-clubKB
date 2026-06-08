@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kapsabet Boys ICT Club</title>
+    <!-- Font Awesome Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--primary-green:#7b241c;--secondary-green:#1b2631;--accent-gold:#ffc107;--white:#ffffff;--light-green:#f5f0eb;--dark:#1a0505;--text:#333333;--shadow:0 10px 40px rgba(0,0,0,0.3)}
@@ -66,9 +68,34 @@ body{font-family:Georgia,Times New Roman,serif;color:var(--text);background:var(
 .credit-divider{font-size:1.8rem;color:var(--white);font-style:italic}
 .credits-note{color:rgba(255,255,255,0.6);font-size:.95rem!important;margin-top:15px}
 footer{background:var(--dark);color:rgba(255,255,255,0.7);text-align:center;padding:30px 20px}
-.footer-logo{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:10px}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:15px}
 .footer-shield{width:50px;height:55px;background:var(--accent-gold);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:var(--primary-green);letter-spacing:2px;border:2px solid var(--primary-green)}
 footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
+
+/* Social Icons Layout Styling */
+.club-socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+.club-socials a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+}
+.club-socials a:hover {
+    transform: translateY(-3px);
+}
+.club-socials a.github-link:hover {
+    color: #ffffff;
+}
+.club-socials a.instagram-link:hover {
+    color: #ffc107;
+}
+.club-socials a.facebook-link:hover {
+    color: #1877f2; /* Facebook Blue on hover */
+}
 @media(max-width:768px){.hero-title{font-size:2rem}.hero-subtitle{font-size:1.8rem}.hero-motto{font-size:1rem}.logo-shield{width:140px;height:160px}.logo-kb{font-size:2.5rem}.logo-icon{font-size:2rem}.about-content,.leaders-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}.bootcamp-card{padding:30px 20px}.credits-names{flex-direction:column;gap:10px}.credit-divider{display:none}}
     </style>
 </head>
@@ -129,7 +156,7 @@ footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
         <p class="section-subtitle">Guided by dedicated members who drive our vision forward</p>
         <div class="leaders-grid">
             <div class="leader-card chairman">
-                   <div class="avatar">👨‍🏫</div>
+                <div class="avatar">👨‍🏫</div>
                 <div class="leader-photo kb-logo-placeholder">KB</div>
                 <h3>Club Patron</h3>
                 <p class="leader-name">Osoro Magoro</p>
@@ -137,9 +164,9 @@ footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
             </div>
             <div class="leader-card">
                 <div class="leader-photo kb-logo-placeholder">KB</div>
-                 <div class="avatar">👑</div>
+                <div class="avatar">👑</div>
                 <h3> Chairman</h3>
-               <p class="leader-name">Leon Mbuthia</p>  
+                <p class="leader-name">Leon Mbuthia</p>  
                 <p class="leader-role">Leadership & Tech Strategy</p>   
             </div>
             <div class="leader-card">
@@ -156,19 +183,19 @@ footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
                 <p class="leader-name"></p> 
                 <p class="leader-role">Frontend Dev & UI Design</p> 
             </div>
-             <div class="leader-card">
+            <div class="leader-card">
                 <div class="leader-photo kb-logo-placeholder">KB</div>
-                <div class="avatar"</div>💻</div>
+                <div class="avatar">💻</div>
                 <h3>Web Developer</h3>
                 <p class="leader-name">Bravin Kosgei</p>
                 <p class="leader-role">Backend Dev & Architecture</p>   
             </div>
-             <div class="leader-card">
-                 <div class="leader-photo kb-logo-placeholder">KB</div>
+            <div class="leader-card">
+                <div class="leader-photo kb-logo-placeholder">KB</div>
                 <div class="avatar">📊</div>
                 <h3>Derick Kipkurui</h3>
-                <p class="role">Web Developer</p>
-                <p class="specialty"></p>
+                <p class="leader-role">Web Developer</p>
+            </div>
         </div>
     </section>
 
@@ -188,6 +215,19 @@ footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
     </section>
 
     <footer>
+        <!-- Social Icons Block with Facebook Attached -->
+        <div class="club-socials">
+            <a href="https://github.com/rooneymelly16-123" target="_blank" class="github-link" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://instagram.com/kapsabetict" target="_blank" class="instagram-link" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/kapsabetboyshighschool" target="_blank" class="facebook-link" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+        </div>
+
         <div class="footer-logo">
             <div class="footer-shield">KB</div>
             <span>Kapsabet Boys ICT Club</span>
@@ -201,7 +241,7 @@ footer p{font-size:.9rem;color:rgba(255,255,255,0.5)}
             const leaderCards=document.querySelectorAll('.leader-card');
             const observer=new IntersectionObserver(function(entries){
                 entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)'}});
-            },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+                },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
             aboutCards.forEach((card,i)=>{card.style.transition=`all .6s ease ${i*.2}s`;observer.observe(card)});
             leaderCards.forEach((card,i)=>{card.style.transition=`all .6s ease ${i*.15}s`;observer.observe(card)});
             document.querySelector('.bootcamp-btn')?.addEventListener('click',()=>console.log('Navigating to Bootcamp website...'));
